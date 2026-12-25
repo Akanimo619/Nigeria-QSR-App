@@ -1,7 +1,8 @@
 # NaijaQSR Intelligence — Multi-Chain Aspect-Based Sentiment Analyzer
 
 An end-to-end Neural NLP and FastAPI competitive intelligence platform that ingests live customer reviews across major Nigerian Quick-Service Restaurant (QSR) apps, decomposes mixed feedback into independent operational service pillars using a DeBERTa-v3 Transformer, and benchmarks brand performance side by side.
-Live Demo: [Insert your Render URL here once deployed]
+
+Live Demo: https://nigeria-qsr-app.onrender.com/
 
  # The Business Problem
 

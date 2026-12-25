@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaijaQSR Intelligence — Customer Experience &amp; Operations Analytics</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Editorial Navigation Bar -->
+    <header class="navbar">
+      <div class="brand-lockup">
+        <span class="brand-mark">QSR</span>
+        <div>
+          <h1>NaijaQSR Intelligence</h1>
+          <p>Customer Experience &amp; Operations Analytics</p>
+        </div>
+      </div>
+
+      <nav class="nav-switch" role="tablist">
+        <button id="navBenchmark" class="nav-pill active">Multi-Chain Benchmark</button>
+        <button id="navInspector" class="nav-pill">Single Review Inspector</button>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: MULTI-CHAIN BENCHMARK & LIVE PLAY STORE -->
+    <main id="benchmarkView" class="workspace">
+      <section class="control-banner">
+        <div class="control-group">
+          <span class="section-eyebrow">1. Select Nigerian QSR Chains (Google Play)</span>
+          <div class="chain-grid" id="chainSelector">
+            <label class="chain-option">
+              <input type="checkbox" value="com.republic.dash.app" checked />
+              <span>Chicken Republic</span>
+              <small>com.republic.dash.app</small>
+            </label>
+            <label class="chain-option">
+              <input type="checkbox" value="com.dominos.ng" checked />
+              <span>Domino's Pizza NG</span>
+              <small>com.dominos.ng</small>
+            </label>
+            <label class="chain-option">
+              <input type="checkbox" value="com.kilimanjaro.kilimeals" />
+              <span>Kilimanjaro (Kilimeals)</span>
+              <small>com.kilimanjaro.kilimeals</small>
+            </label>
+            <label class="chain-option">
+              <input type="checkbox" value="com.theplaceloyalty.app" />
+              <span>The Place Loyalty</span>
+              <small>com.theplaceloyalty.app</small>
+            </label>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <div class="left-actions">
+            <button id="fetchChainsBtn" class="btn-primary">Run Live Chain Benchmark</button>
+            <button id="sampleCsvBtn" class="btn-outline">Download Sample CSV</button>
+          </div>
+          <div class="csv-inline">
+            <input type="file" id="csvInput" accept=".csv" />
+            <button id="uploadCsvBtn" class="btn-secondary">Analyze CSV</button>
+          </div>
+        </div>
+        <div id="batchAlert" class="alert-box hidden"></div>
+      </section>
+
+      <!-- Enterprise Capabilities Overview (Fills whitespace before first run) -->
+      <section id="welcomeOverview" class="overview-section">
+        <div class="overview-grid">
+          <div class="overview-card">
+            <span class="overview-step">01 · REAL-TIME FEEDBACK</span>
+            <h3>Multi-Brand Storefront Stream</h3>
+            <p>Aggregates the latest verified customer reviews across leading Nigerian quick-service restaurant apps with exact timestamps.</p>
+          </div>
+          <div class="overview-card">
+            <span class="overview-step">02 · GRANULAR DIAGNOSTICS</span>
+            <h3>Multi-Factor Experience Scoring</h3>
+            <p>Isolates praise and complaints within mixed customer comments across <strong>Food Quality</strong>, <strong>Delivery</strong>, <strong>Order Accuracy</strong>, and <strong>App &amp; Payment</strong>.</p>
+          </div>
+          <div class="overview-card">
+            <span class="overview-step">03 · SERVICE RESOLUTION</span>
+            <h3>Automated Escalation &amp; Reporting</h3>
+            <p>Flags payment discrepancies and missing items as <strong>Urgent</strong> for Order Recovery while exporting audit-ready CSV reports.</p>
+          </div>
+        </div>
+
+        <div class="panel benchmark-preview">
+          <div class="panel-head">
+            <h2>Tracked Operational Service Pillars</h2>
+            <span class="badge-muted">Enterprise CX Taxonomy</span>
+          </div>
+          <div class="taxonomy-grid">
+            <div class="tax-item">
+              <strong>Food Quality</strong>
+              <span>Monitors freshness, serving temperature, taste, spice balance, and portion consistency across menu items.</span>
+            </div>
+            <div class="tax-item">
+              <strong>Delivery &amp; Logistics</strong>
+              <span>Tracks rider dispatch speed, late arrivals, unfulfilled orders, and delivery fee sentiment.</span>
+            </div>
+            <div class="tax-item">
+              <strong>Order Accuracy</strong>
+              <span>Identifies missing drinks, incomplete meal packs, and incorrect item dispatches.</span>
+            </div>
+            <div class="tax-item">
+              <strong>App &amp; Payment</strong>
+              <span>Captures failed card or transfer debits, reversal delays, promo code issues, and checkout friction.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Container -->
+      <section id="benchmarkResults" class="results-stack hidden">
+        <div class="metrics-strip">
+          <div class="metric-tile">
+            <span>Total Reviews Analyzed</span>
+            <strong id="mTotal">0</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Brands Benchmarked</span>
+            <strong id="mBrands">0</strong>
+          </div>
+          <div class="metric-tile urgent-tile">
+            <span>Urgent Escalations</span>
+            <strong id="mUrgent">0</strong>
+          </div>
+        </div>
+
+        <div class="insights-split">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Brand Experience Scorecard</h2>
+              <span class="badge-muted">Positive vs. Negative Mentions</span>
+            </div>
+            <div id="brandCardsContainer" class="brand-cards"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Operational Pillar Breakdown</h2>
+              <span class="badge-muted">Mentioned Reviews Only</span>
+            </div>
+            <div id="aspectBarsContainer" class="aspect-bars"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-toolbar">
+            <div>
+              <h2>Customer Feedback Triage Log</h2>
+              <p class="subtext">Each review is segmented across service pillars and routed to the appropriate operations desk.</p>
+            </div>
+            <div class="toolbar-controls">
+              <select id="priorityFilter" class="select-clean">
+                <option value="ALL">All Priorities</option>
+                <option value="Urgent">Urgent Only</option>
+                <option value="Elevated">Elevated Only</option>
+                <option value="Low">Low / Advocacy</option>
+              </select>
+              <button id="exportCsvBtn" class="btn-outline">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Chain</th>
+                  <th>Timestamp</th>
+                  <th>Review Excerpt</th>
+                  <th>Food Quality</th>
+                  <th>Delivery</th>
+                  <th>Order Acc.</th>
+                  <th>App &amp; Pay</th>
+                  <th>Routed Desk</th>
+                </tr>
+              </thead>
+              <tbody id="triageTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: SINGLE REVIEW INSPECTOR -->
+    <main id="inspectorView" class="workspace hidden">
+      <div class="inspector-grid">
+        <section class="panel">
+          <h2>Inspect Customer Feedback</h2>
+          <p class="subtext">Analyze mixed customer comments across key restaurant service pillars and view automated desk routing.</p>
+
+          <div class="preset-list">
+            <button class="preset-chip" data-review="Chicken Republic jollof was super fresh and tasty, but the delivery rider came 90 minutes late and the app debited me twice.">
+              Mixed: Great food + Late rider + Double debit
+            </button>
+            <button class="preset-chip" data-review="The delivery price is too much! Overall the app is really good, other than that perfect.">
+              Mixed: High delivery fee + Great app UX
+            </button>
+            <button class="preset-chip" data-review="Domino's pizza arrived hot in 25 minutes and my order was complete!">
+              Positive: Fast delivery &amp; accurate order
+            </button>
+          </div>
+
+          <textarea id="singleInput" rows="5" placeholder="Paste any customer review or support comment here..."></textarea>
+          <button id="inspectBtn" class="btn-primary full-width">Analyze Service Pillars</button>
+          <div id="singleAlert" class="alert-box hidden"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Service Pillar Breakdown</h2>
+          <div id="singleEmpty" class="empty-placeholder">
+            Select a sample comment or paste customer feedback to view pillar-level sentiment and escalation routing.
+          </div>
+
+          <div id="singleOutput" class="hidden">
+            <div id="aspectCardsGrid" class="aspect-cards-grid"></div>
+
+            <div class="routing-banner">
+              <div class="routing-row">
+                <span>Operations Priority</span>
+                <strong id="outPriority">—</strong>
+              </div>
+              <div class="routing-row">
+                <span>Assigned Resolution Desk</span>
+                <strong id="outDesk">—</strong>
+              </div>
+              <div class="routing-row">
+                <span>Recommended Action</span>
+                <span id="outAction">—</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
+
+
+        
+        

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+protobuf
+pydantic
+pandas
+numpy
+python-multipart
+google-play-scraper
+gradio
+httpx
